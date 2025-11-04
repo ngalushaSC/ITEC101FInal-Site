@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Electric Vehicle Industry: Telsla</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833314.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Kept consistent look with index.html */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+      color: #1f2937;
+      margin: 0;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    h1, h2 { font-family: 'Playfair Display', serif; }
+
+    /* Dark Mode */
+    body.dark-mode { background: linear-gradient(180deg, #111827, #1f2937); color: #f3f4f6; }
+    body.dark-mode header { background: linear-gradient(90deg, #500007, #2c0204); }
+    body.dark-mode .card { background: #1f2937; color: #f3f4f6; }
+    body.dark-mode .card h2 { color: #ffb347; }
+    body.dark-mode .verse { background: #2d1c1d; border-left-color: #ffb347; color: #f9fafb; }
+    body.dark-mode footer { background: #111827; color: #9ca3af; }
+    body.dark-mode nav a { color: #f9fafb; }
+
+    /* Fixed Side Gradients */
+    body::before, body::after {
+      content: ""; position: fixed; top: 0;
+      width: 200px; height: 100%;
+      background: radial-gradient(circle, rgba(115,0,10,0.15), transparent 70%);
+      z-index: -3; transition: opacity 0.5s ease;
+    }
+    body::after { right: 0; left: auto; }
+    body.dark-mode::before, body.dark-mode::after { opacity: 0.2; }
+
+    /* Animated Floating Accents */
+    .accent {
+      position: fixed; border-radius: 50%;
+      filter: blur(80px); opacity: 0.3;
+      animation: float 20s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+    .accent1 { width: 300px; height: 300px; background: radial-gradient(circle, #73000A, transparent); top: 10%; left: -100px; }
+    .accent2 { width: 250px; height: 250px; background: radial-gradient(circle, #ffb347, transparent); bottom: 15%; right: -120px; animation-delay: 5s; }
+    @keyframes float { from { transform: translateY(0) translateX(0); } to { transform: translateY(-50px) translateX(50px); } }
+
+    /* Loader */
+    #loader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: #fff; display: flex; justify-content: center; align-items: center;
+      z-index: 2000; transition: opacity 0.6s ease;
+    }
+    .spinner { border: 6px solid #eee; border-top: 6px solid #73000A; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #73000A, #500007);
+      color: #fff;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background 0.5s ease;
+    }
+
+    nav { margin-top: 10px; }
+    nav a {
+      margin: 0 12px; text-decoration: none; color: #f9fafb; font-weight: 600; position: relative;
+    }
+    nav a::after {
+      content: ""; position: absolute; left: 0; bottom: -3px;
+      width: 0%; height: 2px; background: #ffb347; transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* Toggle */
+    #toggle-dark { margin-top: 15px; background: #ffb347; color: #111; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: background 0.3s ease, transform 0.2s ease; }
+    #toggle-dark:hover { background: #f59e0b; transform: scale(1.05); }
+
+    /* Main - updated widths to accommodate industry text */
+    main { padding: 50px 20px; max-width: 1000px; margin: auto; }
+    .content {
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      padding: 28px;
+    }
+    h2 { color: #73000A; font-size: 1.6rem; margin-bottom: 10px; }
+    p { margin-bottom: 14px; color: #374151; }
+
+    /* Industry image */
+    .industry-image { display:block; margin: 22px auto; max-width: 480px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+    /* Emphasize small info boxes */
+    .note {
+      background: #fff7ed; border-left: 4px solid #ffb347; padding: 12px 14px; border-radius: 8px; margin: 12px 0;
+    }
+
+    /* Footer */
+    footer { background-color: #1f2937; color: #d1d5db; text-align: center; padding: 20px; margin-top: 24px; font-size: 0.9rem; transition: background 0.5s ease, color 0.5s ease; }
+
+    /* Back-to-Top */
+    #back-to-top { position: fixed; bottom: 30px; right: 30px; background: #73000A; color: white; padding: 12px 16px; border-radius: 50%; font-size: 18px; border: none; cursor: pointer; display: none; transition: background 0.3s ease, transform 0.3s ease; }
+    #back-to-top:hover { background: #500007; transform: translateY(-3px); }
+
+    @media (max-width: 900px) {
+      .industry-image { max-width: 90%; }
+      main { padding: 28px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader"><div class="spinner"></div></div>
+
+  <!-- Animated Accents -->
+  <div class="accent accent1"></div>
+  <div class="accent accent2"></div>
+
+  <header>
+    <h1>Industry: Electric Vehicles - Tesla</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="industry.html">Industry: Tesla</a>
+    </nav>
+    <button id="toggle-dark">🌙 Toggle Dark Mode</button>
+  </header>
+
+  <main>
+    <div class="content">
+      <h2>Overview: The Electric Vehicle (EV) Industry</h2>
+      <p>The electric vehicle industry focuses on designing, manufacturing, and supporting battery-electric vehicles, EV powertrains, charging infrastructure, and associated software. Companies in this sector combine automotive engineering with software, battery chemistry, and large-scale manufacturing to produce vehicles and services that reduce dependence on fossil fuels.</p>
+
+      <h2>My Role: Accounting Controller at Tesla, Inc.</h2>
+      <p>As the Accounting Controller, I oversee accounting operations, financial reporting, month-end close, internal controls, and compliance for business units. I coordinate with external auditors, maintain accurate ledgers, and ensure that financial statements fairly present the company’s financial position in accordance with applicable accounting standards.</p>
+
+      <img class="industry-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tesla_Motors.svg/1587px-Tesla_Motors.svg.png" alt="Tesla logo">
+
+      <h2>Potential Ethical Issue in My Position</h2>
+      <p><strong>Financial reporting integrity:</strong> An important ethical risk for an accounting controller is pressure to misstate or “smooth” reported results. For example, recognizing revenue prematurely or understating liabilities to meet targets. Such actions undermine stakeholder trust, violate accounting standards and laws, and can lead to severe legal and reputational consequences.</p>
+
+      <div class="note">
+        <strong>Why this matters:</strong> Accurate financial reporting protects investors, employees, and customers. As controller, maintaining independence and strong internal controls is essential to prevent unethical reporting practices.
+      </div>
+
+      <h2>Two Cybersecurity Issues Relevant to Tesla</h2>
+
+      <h3>1) Supply-chain & firmware compromise</h3>
+      <p>Tesla’s products depend on hardware/firmware across many suppliers. If a supplier’s firmware is compromised (malicious code inserted during development or distribution), it can propagate into vehicles or factory equipment, creating safety risks, unauthorized access, or backdoors into corporate networks.</p>
+
+      <h3>2) Insider / privileged-account misuse and data breaches</h3>
+      <p>Employees with privileged access (financial systems, manufacturing controls, or source repositories) represent a risk if credentials are misused or stolen. A successful insider attack, credential theft, or lateral movement by attackers can expose financial records, customer data, or critical IP.</p>
+
+      <h2>Cybersecurity Best Practices for the EV Industry</h2>
+      <p>Below are practical best practices particularly relevant for automotive manufacturers and corporate finance teams:</p>
+      <ul>
+        <li><strong>Strong identity & access management (IAM):</strong> Enforce least privilege, multi-factor authentication (MFA) on all corporate and OT (operational technology) systems, and periodic reviews of privileged accounts.</li>
+        <li><strong>Supply-chain security:</strong> Require secure firmware signing, supplier security assessments, and reproducible build processes to ensure components are authentic and untampered.</li>
+        <li><strong>Network segmentation:</strong> Separate corporate networks from manufacturing and vehicle networks. Limit access paths and monitor cross-segment traffic for anomalies.</li>
+        <li><strong>Patch management & vulnerability scanning:</strong> Keep systems and firmware up to date, perform regular scans, and prioritize remediation based on risk.</li>
+        <li><strong>Employee training & phishing defense:</strong> Provide role-based cybersecurity training for accounting, engineering, and operations staff; simulate phishing to reduce credential compromise risk.</li>
+        <li><strong>Incident response planning:</strong> Maintain an IR plan that covers financial systems, manufacturing OT, and vehicle-related incidents; test it regularly with tabletop exercises.</li>
+        <li><strong>Encryption & data protection:</strong> Encrypt sensitive financial and customer data at rest and in transit; apply robust logging and monitoring to detect exfiltration attempts.</li>
+      </ul>
+
+      <h2>Short Practical Checklist (for the Accounting Controller)</h2>
+      <p>- Require MFA for accounting and ERP access. <br>
+         - Limit who can post journal entries and separate duties where possible. <br>
+         - Monitor privileged account activity and enable alerting for unusual logins. <br>
+         - Keep backups of financial systems isolated and tested frequently.</p>
+
+      <p class="note"><strong>Quick compliance reminder:</strong> Combining strong internal accounting controls with the technical cybersecurity practices above reduces both ethical and cyber risks, protecting the company and stakeholders.</p>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2025 Nicholai Galusha - ITEC 101 Industry Page</p></footer>
+  <button id="back-to-top">↑</button>
+
+  <script>
+    // Loader
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      loader.style.opacity = "0";
+      setTimeout(() => loader.style.display = "none", 600);
+    });
+
+    // Dark mode with persistence
+    const toggleDark = document.getElementById('toggle-dark');
+    const prefersDark = localStorage.getItem('theme') === 'dark';
+    if (prefersDark) document.body.classList.add('dark-mode');
+    toggleDark.textContent = document.body.classList.contains('dark-mode') ? "☀️ Toggle Light Mode" : "🌙 Toggle Dark Mode";
+    toggleDark.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+      toggleDark.textContent = document.body.classList.contains('dark-mode') ? "☀️ Toggle Light Mode" : "🌙 Toggle Dark Mode";
+    });
+
+    // Back-to-top
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener("scroll", () => backToTop.style.display = window.scrollY > 200 ? "block" : "none");
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  </script>
+</body>
+</html>
